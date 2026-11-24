@@ -7,6 +7,7 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ResultsTracking } from '../../../core/services/results-tracking';
 import { GlossaryOverlay } from '../../../shared/glossary-overlay/glossary-overlay.service';
 import { DevModeService } from '../../../core/services/dev-mode';
+import { EffortRating } from '../../../core/services/effort-rating';
 import { SingleChoice } from '../../../shared/evaluation/single-choice/single-choice';
 import { MultipleChoice } from '../../../shared/evaluation/multiple-choice/multiple-choice';
 import { ImageChoice } from '../../../shared/evaluation/image-choice/image-choice';
@@ -32,6 +33,7 @@ export class P8Deepening implements OnInit, AfterViewInit, OnDestroy {
 		private trackingService: ResultsTracking,
         public glossaryOverlay: GlossaryOverlay,
         public devMode: DevModeService,
+        private effortRating: EffortRating
     ) {}
 
     private mathJaxTimeout: ReturnType<typeof setTimeout> | null = null;
@@ -219,7 +221,9 @@ export class P8Deepening implements OnInit, AfterViewInit, OnDestroy {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         const page = Number(this.currentView.replace('deepening', ''));
         if (page === 3) {
-            this.router.navigate(['/target/tar-precession']);
+            this.effortRating.rateThen('p8-deepening', () => {
+                this.router.navigate(['/target/tar-precession']);
+            });
             return;
         }
         this.currentView = `deepening${page + 1}`;

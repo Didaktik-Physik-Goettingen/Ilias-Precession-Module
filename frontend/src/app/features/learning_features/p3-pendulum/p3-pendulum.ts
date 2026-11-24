@@ -7,6 +7,7 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { MultipleChoice } from '../../../shared/evaluation/multiple-choice/multiple-choice';
 import { SingleChoice } from '../../../shared/evaluation/single-choice/single-choice';
 import { ResultsTracking } from '../../../core/services/results-tracking';
+import { EffortRating } from '../../../core/services/effort-rating';
 import { GlossaryOverlay } from '../../../shared/glossary-overlay/glossary-overlay.service';
 import * as p3Questions from './p3-pendulum-questions';
 import * as p3Content from './p3-pendulum-content';
@@ -26,7 +27,8 @@ export class P3Pendulum implements OnInit, AfterViewInit, OnDestroy {
         private route: ActivatedRoute,
         private router: Router,
 		private trackingService: ResultsTracking,
-        public glossaryOverlay: GlossaryOverlay
+        public glossaryOverlay: GlossaryOverlay,
+        private effortRating: EffortRating
     ) {}
 
     private mathJaxTimeout: ReturnType<typeof setTimeout> | null = null;
@@ -201,7 +203,9 @@ export class P3Pendulum implements OnInit, AfterViewInit, OnDestroy {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         const page = Number(this.currentView.replace('pendulum', ''));
         if (page === 2) {
-            this.router.navigate(['/learning/p4-gyroscope']);
+            this.effortRating.rateThen('p3-pendulum', () => {
+                this.router.navigate(['/learning/p4-gyroscope']);
+            });
             return;
         }
         this.currentView = `pendulum${page + 1}`;

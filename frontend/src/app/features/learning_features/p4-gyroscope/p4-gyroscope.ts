@@ -10,6 +10,7 @@ import { SimEmbed } from '../../../shared/sim-embed/sim-embed';
 import { ResultsTracking } from '../../../core/services/results-tracking';
 import { GlossaryOverlay } from '../../../shared/glossary-overlay/glossary-overlay.service';
 import { DevModeService } from '../../../core/services/dev-mode';
+import { EffortRating } from '../../../core/services/effort-rating';
 import { SimGateService } from '../../../core/services/sim-gate';
 import * as p4Questions from './p4-gyroscope-questions';
 import * as p4Content from './p4-gyroscope-content';
@@ -31,7 +32,8 @@ export class P4Gyroscope implements OnInit, AfterViewInit, OnDestroy {
 		private trackingService: ResultsTracking,
         public glossaryOverlay: GlossaryOverlay,
         public devMode: DevModeService,
-        public simGate: SimGateService
+        public simGate: SimGateService,
+        private effortRating: EffortRating
     ) {}
 
     private mathJaxTimeout: ReturnType<typeof setTimeout> | null = null;
@@ -211,7 +213,9 @@ export class P4Gyroscope implements OnInit, AfterViewInit, OnDestroy {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         const page = Number(this.currentView.replace('gyro', ''));
         if (page === 3) {
-            this.router.navigate(['/learning/p5-precession']);
+            this.effortRating.rateThen('p4-gyroscope', () => {
+                this.router.navigate(['/learning/p5-precession']);
+            });
             return;
         }
         this.currentView = `gyro${page + 1}`;

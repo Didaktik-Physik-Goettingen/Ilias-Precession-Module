@@ -10,6 +10,7 @@ import { SimEmbed } from '../../../shared/sim-embed/sim-embed';
 import { ResultsTracking } from '../../../core/services/results-tracking';
 import { GlossaryOverlay } from '../../../shared/glossary-overlay/glossary-overlay.service';
 import { DevModeService } from '../../../core/services/dev-mode';
+import { EffortRating } from '../../../core/services/effort-rating';
 import { SimGateService } from '../../../core/services/sim-gate';
 import * as p5Questions from './p5-precession-questions';
 import * as p5Content from './p5-precession-content';
@@ -31,7 +32,8 @@ export class P5Precession implements OnInit, AfterViewInit, OnDestroy {
 		private trackingService: ResultsTracking,
         public glossaryOverlay: GlossaryOverlay,
         public devMode: DevModeService,
-        public simGate: SimGateService
+        public simGate: SimGateService,
+        private effortRating: EffortRating
     ) {}
 
     private mathJaxTimeout: ReturnType<typeof setTimeout> | null = null;
@@ -223,7 +225,9 @@ export class P5Precession implements OnInit, AfterViewInit, OnDestroy {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         const page = Number(this.currentView.replace('precession', ''));
         if (page === 3) {
-            this.router.navigate(['/learning/p6-nutation']);
+            this.effortRating.rateThen('p5-precession', () => {
+                this.router.navigate(['/learning/p6-nutation']);
+            });
             return;
         }
         this.currentView = `precession${page + 1}`;

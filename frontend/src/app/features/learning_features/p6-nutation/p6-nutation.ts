@@ -10,6 +10,7 @@ import { SimEmbed } from '../../../shared/sim-embed/sim-embed';
 import { ResultsTracking } from '../../../core/services/results-tracking';
 import { GlossaryOverlay } from '../../../shared/glossary-overlay/glossary-overlay.service';
 import { DevModeService } from '../../../core/services/dev-mode';
+import { EffortRating } from '../../../core/services/effort-rating';
 import { SimGateService } from '../../../core/services/sim-gate';
 import * as p6Questions from './p6-nutation-questions';
 import * as p6Content from './p6-nutation-content';
@@ -31,7 +32,8 @@ export class P6Nutation implements OnInit, AfterViewInit, OnDestroy {
 		private trackingService: ResultsTracking,
         public glossaryOverlay: GlossaryOverlay,
         public devMode: DevModeService,
-        public simGate: SimGateService
+        public simGate: SimGateService,
+        private effortRating: EffortRating
     ) {}
 
     private mathJaxTimeout: ReturnType<typeof setTimeout> | null = null;
@@ -207,7 +209,9 @@ export class P6Nutation implements OnInit, AfterViewInit, OnDestroy {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         const page = Number(this.currentView.replace('nutation', ''));
         if (page === 3) {
-            this.router.navigate(['/learning/p7-measurement']);
+            this.effortRating.rateThen('p6-nutation', () => {
+                this.router.navigate(['/learning/p7-measurement']);
+            });
             return;
         }
         this.currentView = `nutation${page + 1}`;
