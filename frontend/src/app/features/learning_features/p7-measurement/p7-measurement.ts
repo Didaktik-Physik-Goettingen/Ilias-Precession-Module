@@ -10,7 +10,6 @@ import { SimEmbed } from '../../../shared/sim-embed/sim-embed';
 import { ResultsTracking } from '../../../core/services/results-tracking';
 import { GlossaryOverlay } from '../../../shared/glossary-overlay/glossary-overlay.service';
 import { DevModeService } from '../../../core/services/dev-mode';
-import { EffortRating } from '../../../core/services/effort-rating';
 import { SimGateService } from '../../../core/services/sim-gate';
 import * as p7Questions from './p7-measurement-questions';
 import * as p7Content from './p7-measurement-content';
@@ -32,8 +31,7 @@ export class P7Measurement implements OnInit, AfterViewInit, OnDestroy {
 		private trackingService: ResultsTracking,
         public glossaryOverlay: GlossaryOverlay,
         public devMode: DevModeService,
-        public simGate: SimGateService,
-        private effortRating: EffortRating
+        public simGate: SimGateService
     ) {}
 
     private mathJaxTimeout: ReturnType<typeof setTimeout> | null = null;
@@ -215,9 +213,7 @@ export class P7Measurement implements OnInit, AfterViewInit, OnDestroy {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         const page = Number(this.currentView.replace('measure', ''));
         if (page === 4) {
-            this.effortRating.rateThen('p7-measurement', () => {
-                this.router.navigate(['/learning/p8-deepening']);
-            });
+            this.router.navigate(['/learning/p8-deepening']);
             return;
         }
         this.currentView = `measure${page + 1}`;
