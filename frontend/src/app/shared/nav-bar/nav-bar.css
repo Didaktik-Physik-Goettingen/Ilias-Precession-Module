@@ -8,6 +8,9 @@
 
 /* ── Sidebar container ─────────────────────────────────────────────────── */
 .nav-bar {
+    --nav-dock-height: 7rem;  /* the side dock at the bottom (shared/side-dock) */
+    display: flex;
+    flex-direction: column;
     --nav-gutter: 38px;
     --nav-indent: 0px;  /* sub-chapters: the row moves in, its marker and the line stay */
     --nav-gap: 0.2rem;
@@ -21,7 +24,7 @@
 .nav-bar-container {
     position: sticky;
     top: var(--header-lines-height);
-    max-height: calc(100dvh - var(--header-lines-height));
+    max-height: calc(100dvh - var(--header-lines-height) - var(--nav-dock-height));
     overflow-y: auto;
     display: flex;
     flex-direction: column;
@@ -100,11 +103,6 @@
     padding-top: 0.45rem;
     padding-bottom: 0.45rem;
     font-size: 0.95rem;
-}
-
-/* dev-mode glossary link: not a station, so off the line */
-.nav-row--plain {
-    margin-top: 1.25rem;
 }
 
 /* ── Markers ───────────────────────────────────────────────────────────── */
@@ -186,10 +184,6 @@
 
 .nav-row--last::after {
     bottom: 50%;
-}
-
-.nav-row--plain::after {
-    display: none;
 }
 
 /* ── Sub-pages of the current segment ──────────────────────────────────── */

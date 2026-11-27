@@ -1,6 +1,5 @@
 import { Component, Inject, PLATFORM_ID } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { GlossaryBase } from '../glossary-base';
@@ -10,7 +9,7 @@ import { GlossaryBase } from '../glossary-base';
 @Component({
     selector: 'app-cross-product',
     standalone: true,
-    imports: [RouterLink, CommonModule],
+    imports: [CommonModule],
     templateUrl: './cross-product.html',
     styleUrl: './cross-product.css',
 })

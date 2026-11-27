@@ -46,6 +46,8 @@ Versuch 4 *Kreiselpräzession* (Grundpraktikum Experimentalphysik I). In the lab
 | **Weiter/Zurück: white with a navy edge, a navy tint on hover; „Keine Angabe“ a quiet grey button** (Carlo, 2026-11-25; same as in Pohl, whose `design_notes.md` section 2 has the reasons) | The old hover (fill from just below the page colour to white) was 1.1:1. Tokens `--button-color`, `--button-color-hover`, `--quiet-fill-hover` in `styles.css`; no shadow on buttons inside a box. |
 | **Footer: „Physik und ihre Didaktik“ links to the group's website** (Carlo, 2026-11-10) | Looks like plain text until hovered or focused; the same in both modules and on the landing page. |
 | **Mental-effort rating after each learning chapter, in a pop-up** (Carlo, 2026-11-24; same as in Pohl, whose `design_notes.md` section 2 has the reasons) | For research: Paas's 9-point scale, nine labelled buttons, nothing preselected, „Keine Angabe“ allowed, asked on the last sub-page's „Weiter“ once per unit and student, never for guests or in dev mode. Five units: Grundlagen (p2 + p3, asked at the end of p3), p4, p5, p6, p8. **Not rated: Versuchsaufbau (p1) and Messstrategie (p7)** (Carlo, 2026-11-25): guides to the experiment rather than learning content (as Pohl leaves its Versuchsaufbau, simulations and tests unrated), p7's free simulation takes open-ended time, and each pop-up fewer is a gain for the students. Der Kreisel's sub-chapters are rated on their own: rated as one chapter, its nine pages would be too long to remember at the end. `effort-rating.ts` and `shared/effort-rating-dialog/` are copies of Pohl's; only `effort-units.ts` is this module's. |
+| **Glossar as an overlay; Glossar and Markierungen at the bottom of the nav, on phones in the header** (Carlo, 2026-11-27; same as in Pohl, whose `design_notes.md` section 2 has the reasons) | The term list with search and the terms in one dialog, no routing; the routed list page and its dev-mode row are gone; one registry `features/glossary/glossary-terms.ts`. The buttons are not on the Startseite. `StudyAidsLock` is never locked here (no tests); Pohl greys the buttons out during a test. |
+| **Markierungen: „Wichtig“ (green) and „Unklar“ (orange), highlighted on the page; „Offene Stellen“ before the Lernpfad** (Carlo, 2026-11-27; same as in Pohl, section 2 there) | Select, choose „Wichtig“ or „Unklar“ in the bar beside the selection (no ✕); the passage stays highlighted, a click on it opens the bar to switch or remove it. Highlighted in running text (page, report, „Im Text ansehen“); in the lists („Meine Markierungen“ with tabs Alle/Wichtig/Unklar, Offene Stellen, Lernpfad) plain text with a coloured bar on the left. Tabs, „Geklärt“ and „Entfernen“ in the module's existing forms (Pohl, section 2). The Abschluss has two sub-pages: (1/2) „Offene Stellen“, the unclear marks with „Im Text ansehen“ (an overlay with the page's text, no jump) and „Geklärt“; (2/2) the Lernpfad. No notes, no link back to the passage. Formulas count whole and are kept as TeX: 63 of 86 text blocks here contain one. |
 | **Never spoil the Auswertung** | The slope of ω_N vs. ω_R is I₃/I₁ for a fast gyroscope (Auswertung 5), and the moments of inertia are to be compared. No text, readout, preset or fit gives either, not even numerically: the sim reports no moments of inertia, there is no T_N readout, the cones show I₁/I₃ only geometrically. Segment 6 says only that ω_N ∝ ω_R and that the slope is dimensionless. |
 
 ### Learning path
@@ -62,7 +64,7 @@ Chapters as the nav shows them: 1 = `p1`, 2 = `p2` + `p3`, 3 = `p4` with the sub
 | 6 | `p6-nutation` | Nutations-, Rastpol-, Gangpolkegel; ω_N grows with ω_R | `p6-nutation` |
 | 7 | `p7-measurement` | friction (T_R before/after), half a turn, guiding the gyroscope gently into precession; free simulation | `p7-release`, `free-lab` |
 | 8 | `p8-deepening` | Vertiefung: the Earth as a gyroscope (precession, the celestial pole, nutation) | — (year slider) |
-| — | `target/tar-precession` | Abschluss: summary, HTML report | — |
+| — | `target/tar-precession` | Abschluss: `?page=1` Offene Stellen (the unclear marks), `?page=2` summary, HTML report | — |
 
 The order follows the physics, not the lab (which starts with the pendulum).
 
@@ -183,6 +185,8 @@ Design the presets page by page *before* the code: one target, the fewest contro
 Registering a learning page: README, *Adding a Learning Page*. Beyond that:
 
 - Content lives outside the components: `<page>-content.ts` (HTML + LaTeX strings), `<page>-questions.ts`; the report registry imports the same strings, so texts and the HTML report stay in sync. LaTeX with double backslashes (`$\\omega_P$`).
+- A new glossary term: its component (extending `GlossaryBase`) and one entry in `features/glossary/glossary-terms.ts`.
+- Marking takes the learning pages' text as it is: a block that must not be marked gets `data-no-mark`, a new question or simulation component goes into `MARK_EXCLUDE` (`mark-anchor.ts`). Marks are labelled with the summary's `PAGE_LABELS`/`PAGE_TOTALS`/`PAGE_OFFSETS`.
 - Links in content strings: `<a data-glossary="slug" class="glossary-link">`, `<a data-route="/learning/x" data-query="page=2" class="glossary-link">`, handled by the page's click listener.
 - Sub-pages via `?page=N` (`currentView` + `route.queryParams`). Control flow `@if` / `@for`.
 - SSR is built but not deployed: still guard `window`, `document`, storage with `isPlatformBrowser()`.
@@ -204,6 +208,7 @@ Registering a learning page: README, *Adding a Learning Page*. Beyond that:
 - **QA not done systematically:** load time first visit vs. cached, memory when switching sub-pages and segments repeatedly.
 - **Mental-effort rating:** the label wording, the consent text and the deploy order (the portal's `save.php` and `effort_ratings` before this module) are open, as listed in the Pohl module's section 10.
 - **Backend open issues (consent wording, codename scheme, data protection and others):** in the portal's `design_notes.md` and *Open Issues* of the Pohl module's developer guide (`../ilias-pohl-module/.learning_module_readme.md`). The session, data-export and effort-rating services are the same in both modules: change them together.
+- **Markierungen and MathJax (2026-11-27):** deploy order, consent text, real touch devices and the doubled formulas on repeated MathJax passes: the Pohl module's `design_notes.md`, sections 7 and 10. The files are identical in both modules (built here first); change them together.
 - **Inherited from Pohl:** a cold load straight onto a learning page can log `MathJax.typesetPromise is not a function` (later renders work). The script figures are small and slightly upscaled.
 
 

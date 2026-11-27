@@ -7,12 +7,21 @@ import { DevModeService } from '../../core/services/dev-mode';
 import { NavDrawerService } from '../../core/services/nav-drawer';
 import { VisitedPages } from '../../core/services/visited-pages';
 import { SEGMENTS, SegmentDef, SubpageItem } from './segments';
+import { SideDock } from '../side-dock/side-dock';
+
+
+// the Abschluss's two sub-pages: the unclear marks first, then the Lernpfad (tar-precession.ts)
+const TARGET_ROUTE = '/target/tar-precession';
+export const TARGET_SUBPAGES: SubpageItem[] = [
+    { label: '(1/2) - Offene Stellen', route: TARGET_ROUTE, queryParams: { page: '1' } },
+    { label: '(2/2) - Lernpfad', route: TARGET_ROUTE, queryParams: { page: '2' } },
+];
 
 
 @Component({
     selector: 'app-nav-bar',
     standalone: true,
-    imports: [CommonModule],
+    imports: [CommonModule, SideDock],
     templateUrl: './nav-bar.html',
     styleUrl: './nav-bar.css'
 })
@@ -20,6 +29,7 @@ export class NavBar implements OnInit, OnDestroy {
     activeSegment: string | null = null;
 
     readonly segments = SEGMENTS;
+    readonly targetSubpages = TARGET_SUBPAGES;
 
     private routerSub: Subscription | null = null;
 
@@ -57,7 +67,6 @@ export class NavBar implements OnInit, OnDestroy {
     segmentFromUrl(url: string): string | null {
         const path = url.split('?')[0];
         if (path === '/' || path === '') return 'home';
-        if (path.includes('/glossary')) return 'glossary';
         if (path.startsWith('/learning/p1')) return 'p1-setup';
         if (path.startsWith('/learning/p2')) return 'p2-rotation';
         if (path.startsWith('/learning/p3')) return 'p2-rotation';   // the Trägheitsmoment pages belong to Grundlagen
@@ -110,13 +119,8 @@ export class NavBar implements OnInit, OnDestroy {
         this.router.navigate(['/']);
     }
 
-    goGlossary() {
-        if (!this.devMode.isEnabled) return;
-        this.router.navigate(['/glossary']);
-    }
-
     get targetRoute(): string {
-        return '/target/tar-precession';
+        return TARGET_ROUTE;
     }
 
     @HostBinding('style.visibility')

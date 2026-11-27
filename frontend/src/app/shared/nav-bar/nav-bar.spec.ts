@@ -111,7 +111,6 @@ describe('NavBar', () => {
         expect(row('Nutation').disabled).toBe(false);
         expect(row('Abschluss').disabled).toBe(false);
         expect(row('(3/3) - Simulation').disabled).toBe(false);
-        expect(row('Glossar').disabled).toBe(false);
     });
 
     it('frees the column on the start page', async () => {
@@ -122,5 +121,20 @@ describe('NavBar', () => {
     it('keeps the column on the other pages', async () => {
         await openAt('/learning/p1-setup?page=1');
         expect(fixture.nativeElement.querySelector('app-nav-bar').classList).not.toContain('nav-hidden');
+    });
+
+    it('shows the Abschluss\'s two sub-pages, the second open once visited', async () => {
+        visited.add('/target/tar-precession|1');
+        await openAt('/target/tar-precession');
+        expect(row('(1/2) - Offene Stellen').getAttribute('aria-current')).toBe('page');
+        expect(row('(2/2) - Lernpfad').disabled).toBe(true);
+    });
+
+    it('opens the Abschluss\'s first sub-page from the second', async () => {
+        visited.add('/target/tar-precession|1');
+        visited.add('/target/tar-precession|2');
+        await openAt('/target/tar-precession?page=2');
+        expect(row('(2/2) - Lernpfad').getAttribute('aria-current')).toBe('page');
+        expect(row('(1/2) - Offene Stellen').disabled).toBe(false);
     });
 });

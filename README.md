@@ -60,7 +60,12 @@ design_notes.md                                 // decisions and their reasons, 
             ├── shared/
             │   ├── header/ footer/
             │   ├── nav-bar/                    // sidebar (drawer on mobile); segments.ts: the learning path, also for the start page
-            │   ├── glossary-overlay/           // glossary popups opened from content links
+            │   ├── glossary-overlay/           // the glossary overlay: list of terms and each term
+            │   ├── side-dock/                  // Glossar and Markierungen buttons (nav bottom; header on phones)
+            │   ├── mark-toolbar/               // marking: the bar beside a selection, the marks painted on the page
+            │   ├── marks-overlay/              // „Meine Markierungen“ (tabs Alle / Wichtig / Unklar), a mark's quote
+            │   ├── mark-context/               // „Im Text ansehen“: a mark in its page's text, in an overlay
+            │   ├── unclear-review/             // „Offene Stellen“, the Abschluss's first sub-page
             │   ├── sim-embed/                  // Unity sim in an iframe (postMessage bridge) + sim-presets.ts
             │   ├── sim-panel/                  // control panel below the sim: sliders, switches, buttons, readouts
             │   └── evaluation/                 // retryable Q&A types for learning pages
@@ -69,7 +74,7 @@ design_notes.md                                 // decisions and their reasons, 
             │
             └── features/
                 ├── home/                       // start page
-                ├── glossary/                   // glossary index
+                ├── glossary/                   // glossary-terms.ts: the registry of all terms
                 ├── glossary_features/          // one component per glossary term
                 ├── learning_features/          // p1–p8 learning pages
                 └── target_features/            // tar-precession: Lernpfad summary

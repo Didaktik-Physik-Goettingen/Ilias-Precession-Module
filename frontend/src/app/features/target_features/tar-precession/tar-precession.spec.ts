@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { provideRouter } from '@angular/router';
 import { TarPrecession } from './tar-precession';
 
 describe('TarPrecession', () => {
@@ -8,7 +9,8 @@ describe('TarPrecession', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TarPrecession]
+      imports: [TarPrecession],
+      providers: [provideRouter([])]
     })
     .compileComponents();
 

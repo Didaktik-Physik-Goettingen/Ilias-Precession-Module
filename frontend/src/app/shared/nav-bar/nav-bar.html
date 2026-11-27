@@ -36,17 +36,25 @@
             </span>
             Abschluss
         </button>
-
-        @if (devMode.isEnabled) {
-        <!-- Glossary access in dev-mode -->
-        <button class="nav-row nav-row--plain nav-row--open"
-            [class.nav-row--active]="activeSegment === 'glossary'"
-            (click)="goGlossary()">
-            Glossar
-        </button>
+        @if (activeSegment === 'target') {
+            <div class="seg-dropdown">
+                @for (sub of targetSubpages; track sub.queryParams?.['page']) {
+                    <button class="sub-btn"
+                        [class.sub-btn--open]="canOpen(sub)"
+                        [class.sub-btn--active]="isSubpageActive(sub)"
+                        [attr.aria-current]="isSubpageActive(sub) ? 'page' : null"
+                        [disabled]="!canOpen(sub)"
+                        (click)="navigateToSubpage(sub)">
+                        {{ sub.label }}
+                    </button>
+                }
+            </div>
         }
 
     </div>
+
+    <!-- Glossar (and Markierungen): pinned to the bottom of the column -->
+    <app-side-dock placement="nav"></app-side-dock>
 </nav>
 
 <ng-template #segmentBlock let-seg>
