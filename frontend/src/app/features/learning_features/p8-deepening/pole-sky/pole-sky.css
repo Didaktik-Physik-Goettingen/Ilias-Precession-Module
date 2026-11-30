@@ -14,7 +14,7 @@
     flex: 1 1 0;
     min-width: 0;
     height: auto;
-    border-radius: 8px;
+    border-radius: min(8px, var(--radius-max));
 }
 
 /* same layout rules as the sim panel (sim-panel.css): slider row, switch, readout, buttons */

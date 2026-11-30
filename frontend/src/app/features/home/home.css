@@ -19,7 +19,7 @@
     background: var(--card-bg);
     border: 1px solid var(--border-color);
     border-top: 6px solid var(--path-accent);
-    border-radius: 10px;
+    border-radius: min(10px, var(--radius-max));
     box-shadow: 0 2px 12px var(--shadow-color);
     overflow: hidden;
     text-align: left;
@@ -130,4 +130,14 @@ a.path-card:focus-visible {
     margin: 0.5rem auto 2rem;
     max-width: 60rem;
     color: var(--text-secondary);
+}
+
+/* ── Design M (styles_design_m.css): the path card's accent is the design's navy, not CVC's light blue ── */
+:host-context([data-design="m"]) .home-paths {
+    --path-accent: var(--m-blau);
+}
+
+/* ── Design Classic (styles_design_classic.css): the path card's accent a plain grey rule ── */
+:host-context([data-design="classic"]) .home-paths {
+    --path-accent: var(--classic-grey);
 }

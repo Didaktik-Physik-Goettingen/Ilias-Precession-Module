@@ -21,7 +21,8 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.header-title')?.textContent).toContain('Kreiselpräzession');
+    // the title has a soft hyphen (Kreisel&shy;präzession) for the phone header
+    expect(compiled.querySelector('.header-title')?.textContent?.replace(/­/g, '')).toContain('Kreiselpräzession');
   });
 
   describe('resuming', () => {

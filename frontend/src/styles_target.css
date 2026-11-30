@@ -22,7 +22,7 @@
     padding: 1.75rem;
     background: linear-gradient(135deg, #f8f4ff 0%, #efe8ff 100%);
     border: 2px solid transparent;
-    border-radius: 8px;
+    border-radius: min(8px, var(--radius-max));
     transition: border-color 0.3s ease, background 0.3s ease;
 }
 
@@ -96,7 +96,7 @@
     padding: 0.1rem 0.55rem;
     background: var(--philo-purple);
     color: white;
-    border-radius: 4px;
+    border-radius: min(4px, var(--radius-max));
     font-size: 0.85rem;
     font-weight: 700;
     font-family: 'Courier New', monospace;
@@ -118,7 +118,7 @@
     background: var(--philo-purple);
     color: white;
     border: 2px solid var(--philo-purple);
-    border-radius: 6px;
+    border-radius: min(6px, var(--radius-max));
     font-weight: 600;
     font-size: 0.75rem;
     text-decoration: none;
@@ -165,7 +165,7 @@
     padding: 1.75rem;
     background: var(--card-bg);
     border: 1px solid var(--border-soft);
-    border-radius: 8px;
+    border-radius: min(8px, var(--radius-max));
 }
 
 /* the target page's blocks below its .card: same column as the .card's content */

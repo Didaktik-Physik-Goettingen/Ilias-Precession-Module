@@ -22,7 +22,7 @@
     width: 100%;
     aspect-ratio: 16 / 9;
     border: 0;
-    border-radius: 8px;
+    border-radius: min(8px, var(--radius-max));
 }
 
 /* the script photo is small (≈380 px): cap it instead of stretching */
@@ -40,7 +40,7 @@
     width: 100%;
     height: auto;
     display: block;
-    border-radius: 8px;
+    border-radius: min(8px, var(--radius-max));
     box-shadow: 0 4px 12px rgba(33, 150, 243, 0.2);
 }
 
@@ -67,7 +67,7 @@
     width: 100%;
     max-width: 350px;
     height: auto;
-    border-radius: 8px;
+    border-radius: min(8px, var(--radius-max));
 }
 
 @media (max-width: 1200px) {
