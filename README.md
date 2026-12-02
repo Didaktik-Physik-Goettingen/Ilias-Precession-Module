@@ -157,6 +157,7 @@ Endpoints, schema and the login model: the portal's README and `design_notes.md`
 - **storage-prefix.ts:** `'precession:'`, the prefix of every `localStorage` key holding this module's state; the modules share one origin and so one `localStorage`, and must not read each other's data
 - **attempt-outbox.ts:** holds each submitted answer, also across reloads, until the server has confirmed it
 - **test-tracking.ts:** kept empty (no tests in this module); data-export, summary and report still read it
+- **glossary-views.ts:** records each view in the glossary overlay (a term or the list, how it was reached, for how long); per student in `localStorage` until the server has confirmed it
 - **data-export.ts:** sends what the server hasn't confirmed yet when the tab is hidden and on `pagehide`, loads progress on startup; skips guests; on a 401 keeps the rows and asks to log in again
 - **summary.service.ts:** builds the Lernpfad summary; `MODULE_LABELS`, `PAGE_LABELS` and `PAGE_TOTALS` hold the display names
 - **html-report.service.ts:** generates the downloadable HTML report (images embedded, answers coloured)

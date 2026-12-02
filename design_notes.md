@@ -214,6 +214,7 @@ Registering a learning page: README, *Adding a Learning Page*. Beyond that:
 - **Mental-effort rating:** the label wording, the consent text and the deploy order (the portal's `save.php` and `effort_ratings` before this module) are open, as listed in the Pohl module's section 10.
 - **Backend open issues (consent wording, codename scheme, data protection and others):** in the portal's `design_notes.md` and *Open Issues* of the Pohl module's developer guide (`../ilias-pohl-module/.learning_module_readme.md`). The session, data-export and effort-rating services are the same in both modules: change them together.
 - **Markierungen and MathJax (2026-11-27):** deploy order, consent text, real touch devices and the doubled formulas on repeated MathJax passes: the Pohl module's `design_notes.md`, sections 7 and 10. The files are identical in both modules (built here first); change them together.
+- **Glossary views (2026-12-02):** which terms students open in the glossary overlay, how and for how long (`glossary-views.ts`, the portal's `glossary_views`); identical in both modules. Decision, deploy and consent: the Pohl module's `design_notes.md`, sections 6 and 10.
 - **Inherited from Pohl:** a cold load straight onto a learning page can log `MathJax.typesetPromise is not a function` (later renders work). The script figures are small and slightly upscaled.
 
 
